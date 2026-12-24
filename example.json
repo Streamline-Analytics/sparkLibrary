@@ -1,0 +1,94 @@
+{
+  "date": "Sample data",
+  "storage": "Example NAS",
+  "folders": [
+    {
+      "id": "ridge-3b",
+      "cat": "Models",
+      "company": "Ridge Labs",
+      "family": "Cirrus",
+      "title": "Cirrus 3B",
+      "owner": "Ridge Labs",
+      "path": "Example/Cirrus",
+      "files": [
+        [
+          "model.safetensors",
+          2500000000,
+          null
+        ],
+        [
+          "config.json",
+          2450,
+          null
+        ]
+      ],
+      "note": "Fictional data for this demo."
+    },
+    {
+      "id": "ridge-assistant",
+      "cat": "Assistants",
+      "company": "Ridge Labs",
+      "family": "Cirrus",
+      "title": "Cirrus Draft",
+      "owner": "Example Studio",
+      "path": "Example/Cirrus-Draft",
+      "files": [
+        [
+          "model.safetensors",
+          250000000,
+          null
+        ]
+      ]
+    },
+    {
+      "id": "tide",
+      "cat": "Models",
+      "company": "Tide Research",
+      "family": "Wave",
+      "title": "Wave 9B",
+      "owner": "Example Quant Studio",
+      "path": "Example/Wave",
+      "replica": "demo-node / Wave",
+      "files": [
+        [
+          "model.safetensors",
+          6200000000,
+          null
+        ]
+      ]
+    }
+  ],
+  "local": [
+    {
+      "id": "wave-small",
+      "cat": "Models",
+      "company": "Tide Research",
+      "family": "Wave",
+      "title": "Wave Small",
+      "owner": "demo-node",
+      "path": "Demo/Wave-Small",
+      "files": [
+        [
+          "model.safetensors",
+          720000000,
+          null
+        ]
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "title": "Cirrus 3B",
+      "subtitle": "Sample model with a draft assistant",
+      "company": "Ridge Labs",
+      "rack": "1 Spark",
+      "source": "Demo only",
+      "git": "Streamline-Analytics/sparkLibrary",
+      "note": "Fictional example. The link opens the software repository.",
+      "folders": [
+        "ridge-3b",
+        "ridge-assistant"
+      ]
+    }
+  ]
+}

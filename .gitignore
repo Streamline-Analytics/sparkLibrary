@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/app.js
+!/build.py
+!/example.json
+!/shell.html
+!/style.css
+!/test_build.py
