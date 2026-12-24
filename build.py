@@ -94,6 +94,9 @@ def inventory(data):
 
 def render(data):
     shell = (ROOT / "shell.html").read_text(encoding="utf-8")
+    for ext in ("svg", "png"):
+        icon = (ROOT / f"favicon.{ext}").read_bytes()
+        shell = shell.replace(f"__{ext.upper()}__", base64.b64encode(icon).decode())
     app = (ROOT / "app.js").read_text(encoding="utf-8")
     css = (ROOT / "style.css").read_text(encoding="utf-8")
     payload = json.dumps(inventory(data), separators=(",", ":"), ensure_ascii=True)

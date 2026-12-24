@@ -342,7 +342,9 @@ function matches(x, term) {
       ].join(" "),
     ).includes(term) ||
     x.files.some(
-      (f) => plain(f[0]).includes(term) || (f[2] || "").includes(term),
+      (f) =>
+        plain(f[0]).includes(term) ||
+        (term.length >= 8 && (f[2] || "").includes(term)),
     )
   );
 }

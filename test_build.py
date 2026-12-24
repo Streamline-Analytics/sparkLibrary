@@ -22,6 +22,14 @@ class LibraryTests(unittest.TestCase):
         self.assertIn(f"script-src 'sha256-{digest}'", page)
         self.assertIn("connect-src 'none'", page)
 
+    def test_book_icons_are_embedded(self):
+        page = render(self.data)
+        self.assertIn("img-src data:", page)
+        for ext, mime in [("png", "image/png"), ("svg", "image/svg+xml")]:
+            raw = Path(__file__).with_name(f"favicon.{ext}").read_bytes()
+            encoded = base64.b64encode(raw).decode()
+            self.assertIn(f'data:{mime};base64,{encoded}"', page)
+
     def test_data_stays_data(self):
         title = "</script><script>alert(1)</script>"
         self.data["recipes"][0]["title"] = title
